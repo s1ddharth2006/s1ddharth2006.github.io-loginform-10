@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Dark Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050505;
+      color: #d8d5cf;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 360px;
+      padding: 36px;
+      background: #0b0b0b;
+      border: 1px solid #1c1c1c;
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #292929;
+      border-radius: 12px;
+      color: #d8d8d8;
+      font-size: 18px;
+    }
+
+    h1 {
+      color: #c9a86a;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 7px;
+    }
+
+    .subtitle {
+      color: #706d68;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #8f8b84;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid #242424;
+      border-radius: 9px;
+      outline: none;
+      background: #080808;
+      color: #d8d5cf;
+      font-size: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input::placeholder {
+      color: #4f4f4f;
+    }
+
+    input:focus {
+      border-color: #555;
+      background: #0a0a0a;
+    }
+
+    .error {
+      min-height: 17px;
+      margin-top: 6px;
+      color: #b97878;
+      font-size: 12px;
+    }
+
+    button {
+      width: 100%;
+      height: 46px;
+      margin-top: 5px;
+      border: 1px solid #e5e5e5;
+      border-radius: 9px;
+      background: #c9a86a;
+      color: #0a0907;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #dfbd7a;
+      border-color: #dfbd7a;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      color: #5c5954;
+      font-size: 12px;
+    }
+
+    #success {
+      display: none;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #454545;
+      border-radius: 50%;
+      color: #b9c3b5;
+      font-size: 20px;
+    }
+
+    #success h2 {
+      font-size: 21px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    #success p {
+      color: #6f6c66;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <section id="login">
+      <div class="logo">◆</div>
+
+      <h1>Welcome back</h1>
+      <p class="subtitle">Sign in to continue</p>
+
+      <form id="loginForm" novalidate>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+          >
+          <div class="error" id="usernameError"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          >
+          <div class="error" id="passwordError"></div>
+        </div>
+
+        <button type="submit">Sign in</button>
+
+      </form>
+
+      <div class="footer">Secure login</div>
+    </section>
+
+    <section id="success">
+      <div class="success-icon">✓</div>
+      <h2>Successfully logged in</h2>
+      <p>Welcome back.</p>
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+
+    const usernameError = document.getElementById("usernameError");
+    const passwordError = document.getElementById("passwordError");
+
+    const login = document.getElementById("login");
+    const success = document.getElementById("success");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      usernameError.textContent = "";
+      passwordError.textContent = "";
+
+      let valid = true;
+
+      if (username.value.trim() === "") {
+        usernameError.textContent = "Username is required.";
+        valid = false;
+      }
+
+      if (password.value.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters.";
+        valid = false;
+      }
+
+      if (valid) {
+        login.style.display = "none";
+        success.style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>
